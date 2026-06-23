@@ -1,18 +1,20 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import Login from './Login'
+import Home from './Home'
 import LeadList from './LeadList'
 import AppointmentList from './AppointmentList'
 import ConversationsList from './ConversationsList'
 
 const SCREENS = [
+  { label: 'Home', value: 'home' },
   { label: 'Leads', value: 'leads' },
   { label: 'Appointments', value: 'appointments' },
   { label: 'Conversations', value: 'conversations' },
 ]
 
 function Dashboard() {
-  const [screen, setScreen] = useState('leads')
+  const [screen, setScreen] = useState('home')
 
   return (
     <div>
@@ -37,6 +39,7 @@ function Dashboard() {
           Log out
         </button>
       </nav>
+      {screen === 'home' && <Home />}
       {screen === 'leads' && <LeadList />}
       {screen === 'appointments' && <AppointmentList />}
       {screen === 'conversations' && <ConversationsList />}
