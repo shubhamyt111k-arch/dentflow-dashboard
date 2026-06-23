@@ -3,10 +3,12 @@ import { supabase } from './lib/supabase'
 import Login from './Login'
 import LeadList from './LeadList'
 import AppointmentList from './AppointmentList'
+import ConversationsList from './ConversationsList'
 
 const SCREENS = [
   { label: 'Leads', value: 'leads' },
   { label: 'Appointments', value: 'appointments' },
+  { label: 'Conversations', value: 'conversations' },
 ]
 
 function Dashboard() {
@@ -35,7 +37,9 @@ function Dashboard() {
           Log out
         </button>
       </nav>
-      {screen === 'leads' ? <LeadList /> : <AppointmentList />}
+      {screen === 'leads' && <LeadList />}
+      {screen === 'appointments' && <AppointmentList />}
+      {screen === 'conversations' && <ConversationsList />}
     </div>
   )
 }
