@@ -55,15 +55,7 @@ export default function LeadList() {
 
   return (
     <div className="p-6">
-      <div className="mb-4 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-gray-900">Leads</h1>
-        <button
-          onClick={() => supabase.auth.signOut()}
-          className="text-sm font-medium text-gray-500 hover:text-gray-700"
-        >
-          Log out
-        </button>
-      </div>
+      <h1 className="mb-4 text-2xl font-semibold text-gray-900">Leads</h1>
       <div className="overflow-x-auto rounded-lg border border-gray-200">
         <table className="min-w-full divide-y divide-gray-200">
           <thead className="bg-gray-50">

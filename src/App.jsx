@@ -2,6 +2,43 @@ import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import Login from './Login'
 import LeadList from './LeadList'
+import AppointmentList from './AppointmentList'
+
+const SCREENS = [
+  { label: 'Leads', value: 'leads' },
+  { label: 'Appointments', value: 'appointments' },
+]
+
+function Dashboard() {
+  const [screen, setScreen] = useState('leads')
+
+  return (
+    <div>
+      <nav className="flex items-center justify-between border-b border-gray-200 bg-white px-6 py-3">
+        <div className="flex gap-4">
+          {SCREENS.map((s) => (
+            <button
+              key={s.value}
+              onClick={() => setScreen(s.value)}
+              className={`text-sm font-medium ${
+                screen === s.value ? 'text-gray-900' : 'text-gray-500 hover:text-gray-700'
+              }`}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+        <button
+          onClick={() => supabase.auth.signOut()}
+          className="text-sm font-medium text-gray-500 hover:text-gray-700"
+        >
+          Log out
+        </button>
+      </nav>
+      {screen === 'leads' ? <LeadList /> : <AppointmentList />}
+    </div>
+  )
+}
 
 function App() {
   const [session, setSession] = useState(undefined)
@@ -24,7 +61,7 @@ function App() {
     return null
   }
 
-  return session ? <LeadList /> : <Login />
+  return session ? <Dashboard /> : <Login />
 }
 
 export default App
