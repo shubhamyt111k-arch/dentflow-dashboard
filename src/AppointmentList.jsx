@@ -16,7 +16,7 @@ const FILTERS = [
   { label: 'Cancelled', value: 'cancelled' },
 ]
 
-function StatusBadge({ status }) {
+export function StatusBadge({ status }) {
   if (!status) return <span className="text-gray-400">—</span>
 
   const style = STATUS_STYLES[status] ?? 'bg-gray-100 text-gray-800'

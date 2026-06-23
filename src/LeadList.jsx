@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
+import LeadDetail from './LeadDetail'
 
-function StatusBadge({ status }) {
+export function StatusBadge({ status }) {
   if (!status) return <span className="text-gray-400">—</span>
 
   const style = status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
@@ -17,6 +18,7 @@ export default function LeadList() {
   const [leads, setLeads] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
+  const [selectedLeadId, setSelectedLeadId] = useState(null)
 
   useEffect(() => {
     let active = true
@@ -53,6 +55,10 @@ export default function LeadList() {
     return <p className="p-6 text-red-600">Failed to load leads: {error}</p>
   }
 
+  if (selectedLeadId) {
+    return <LeadDetail leadId={selectedLeadId} onBack={() => setSelectedLeadId(null)} />
+  }
+
   return (
     <div className="p-6">
       <h1 className="mb-4 text-2xl font-semibold text-gray-900">Leads</h1>
@@ -67,7 +73,11 @@ export default function LeadList() {
           </thead>
           <tbody className="divide-y divide-gray-100 bg-white">
             {leads.map((lead) => (
-              <tr key={lead.id}>
+              <tr
+                key={lead.id}
+                onClick={() => setSelectedLeadId(lead.id)}
+                className="cursor-pointer hover:bg-gray-50"
+              >
                 <td className="px-4 py-2 text-sm text-gray-900">{lead.name}</td>
                 <td className="px-4 py-2 text-sm text-gray-700">{lead.phone}</td>
                 <td className="px-4 py-2 text-sm">

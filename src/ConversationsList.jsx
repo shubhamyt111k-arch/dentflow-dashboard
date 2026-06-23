@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
+import MessageThread from './MessageThread'
 
 function dedupeByLead(messages) {
   const seen = new Set()
@@ -153,23 +154,7 @@ export default function ConversationsList() {
             <div className="flex-1 overflow-y-auto p-4">
               {loadingMessages && <p className="text-sm text-gray-500">Loading messages…</p>}
 
-              {!loadingMessages &&
-                messages.map((m) => (
-                  <div
-                    key={m.id}
-                    className={`mb-3 flex ${m.direction === 'outgoing' ? 'justify-end' : 'justify-start'}`}
-                  >
-                    <div
-                      className={`max-w-md rounded-lg px-3 py-2 text-sm ${
-                        m.direction === 'outgoing'
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-gray-100 text-gray-900'
-                      }`}
-                    >
-                      {m.content}
-                    </div>
-                  </div>
-                ))}
+              {!loadingMessages && <MessageThread messages={messages} />}
             </div>
 
             <form onSubmit={sendReply} className="flex gap-2 border-t border-gray-200 p-4">
