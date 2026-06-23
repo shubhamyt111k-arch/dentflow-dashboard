@@ -5,12 +5,14 @@ import Home from './Home'
 import LeadList from './LeadList'
 import AppointmentList from './AppointmentList'
 import ConversationsList from './ConversationsList'
+import EmergencyAlerts from './EmergencyAlerts'
 
 const SCREENS = [
   { label: 'Home', value: 'home' },
   { label: 'Leads', value: 'leads' },
   { label: 'Appointments', value: 'appointments' },
   { label: 'Conversations', value: 'conversations' },
+  { label: 'Emergency Alerts', value: 'alerts' },
 ]
 
 function Dashboard() {
@@ -43,6 +45,7 @@ function Dashboard() {
       {screen === 'leads' && <LeadList />}
       {screen === 'appointments' && <AppointmentList />}
       {screen === 'conversations' && <ConversationsList />}
+      {screen === 'alerts' && <EmergencyAlerts />}
     </div>
   )
 }
