@@ -54,59 +54,59 @@ export default function LeadDetail({ leadId, onBack }) {
   }, [leadId])
 
   if (loading) {
-    return <p className="p-6 text-gray-500">Loading lead…</p>
+    return <p className="p-6 text-muted">Loading lead…</p>
   }
 
   if (error) {
-    return <p className="p-6 text-red-600">Failed to load lead: {error}</p>
+    return <p className="p-6 text-urgent">Failed to load lead: {error}</p>
   }
 
   return (
     <div className="p-6">
-      <button onClick={onBack} className="mb-4 text-sm font-medium text-gray-500 hover:text-gray-700">
+      <button onClick={onBack} className="mb-4 text-sm font-medium text-muted hover:text-charcoal">
         ← Back to Leads
       </button>
 
-      <div className="mb-6 rounded-lg border border-gray-200 bg-white p-4">
-        <h1 className="text-2xl font-semibold text-gray-900">{lead.name}</h1>
-        <p className="mt-1 text-sm text-gray-700">{lead.phone}</p>
-        <p className="mt-1 text-sm text-gray-700">{lead.clinics?.name}</p>
+      <div className="mb-6 rounded-lg border border-muted/20 bg-white p-4 shadow-sm">
+        <h1 className="text-2xl font-semibold tracking-tight text-charcoal">{lead.name}</h1>
+        <p className="mt-1 text-sm text-muted">{lead.phone}</p>
+        <p className="mt-1 text-sm text-muted">{lead.clinics?.name}</p>
         <div className="mt-2">
           <LeadStatusBadge status={lead.status} />
         </div>
       </div>
 
       <div className="mb-6">
-        <h2 className="mb-2 text-lg font-semibold text-gray-900">Appointment history</h2>
-        <div className="overflow-x-auto rounded-lg border border-gray-200">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+        <h2 className="mb-2 text-lg font-semibold tracking-tight text-charcoal">Appointment history</h2>
+        <div className="overflow-x-auto rounded-lg border border-muted/20 bg-white shadow-sm">
+          <table className="min-w-full divide-y divide-muted/15">
+            <thead className="bg-cream">
               <tr>
-                <th className="px-4 py-2 text-left text-sm font-medium text-gray-500">Date</th>
-                <th className="px-4 py-2 text-left text-sm font-medium text-gray-500">Time</th>
-                <th className="px-4 py-2 text-left text-sm font-medium text-gray-500">Status</th>
+                <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-muted">Date</th>
+                <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-muted">Time</th>
+                <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-muted">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 bg-white">
+            <tbody className="divide-y divide-muted/10 bg-white">
               {appointments.map((appointment) => (
-                <tr key={appointment.id}>
-                  <td className="px-4 py-2 text-sm text-gray-900">
+                <tr key={appointment.id} className="hover:bg-cream">
+                  <td className="px-4 py-3 text-sm text-charcoal">
                     {new Date(appointment.date).toLocaleDateString(undefined, { dateStyle: 'medium' })}
                   </td>
-                  <td className="px-4 py-2 text-sm text-gray-700">
+                  <td className="px-4 py-3 text-sm text-muted">
                     {new Date(`${appointment.date}T${appointment.time}`).toLocaleTimeString([], {
                       timeStyle: 'short',
                     })}
                   </td>
-                  <td className="px-4 py-2 text-sm">
+                  <td className="px-4 py-3 text-sm">
                     <AppointmentStatusBadge status={appointment.status} />
                   </td>
                 </tr>
               ))}
               {appointments.length === 0 && (
                 <tr>
-                  <td colSpan={3} className="px-4 py-6 text-center text-sm text-gray-500">
-                    No appointments found.
+                  <td colSpan={3} className="px-4 py-6 text-center text-sm text-muted">
+                    No appointments yet for this patient.
                   </td>
                 </tr>
               )}
@@ -116,10 +116,10 @@ export default function LeadDetail({ leadId, onBack }) {
       </div>
 
       <div>
-        <h2 className="mb-2 text-lg font-semibold text-gray-900">Conversation</h2>
-        <div className="rounded-lg border border-gray-200 bg-white p-4">
+        <h2 className="mb-2 text-lg font-semibold tracking-tight text-charcoal">Conversation</h2>
+        <div className="rounded-lg border border-muted/20 bg-white p-4 shadow-sm">
           {messages.length === 0 ? (
-            <p className="text-sm text-gray-500">No messages found.</p>
+            <p className="text-sm text-muted">No messages yet with this patient.</p>
           ) : (
             <MessageThread messages={messages} />
           )}

@@ -112,62 +112,64 @@ export default function ConversationsList() {
   const selectedConversation = conversations.find((c) => c.leadId === selectedLeadId)
 
   return (
-    <div className="flex h-[calc(100vh-57px)]">
-      <div className="w-80 flex-shrink-0 overflow-y-auto border-r border-gray-200">
-        <h1 className="border-b border-gray-200 p-4 text-lg font-semibold text-gray-900">
+    <div className="flex h-[calc(100vh-57px)] bg-cream">
+      <div className="w-80 flex-shrink-0 overflow-y-auto border-r border-muted/20 bg-white">
+        <h1 className="border-b border-muted/20 p-4 text-lg font-semibold tracking-tight text-charcoal">
           Conversations
         </h1>
 
-        {loadingConversations && <p className="p-4 text-sm text-gray-500">Loading…</p>}
+        {loadingConversations && <p className="p-4 text-sm text-muted">Loading…</p>}
 
         {!loadingConversations && conversations.length === 0 && (
-          <p className="p-4 text-sm text-gray-500">No conversations found.</p>
+          <p className="p-4 text-sm text-muted">
+            No conversations yet — they'll appear here once a patient messages in.
+          </p>
         )}
 
         {conversations.map((c) => (
           <button
             key={c.leadId}
             onClick={() => selectLead(c.leadId)}
-            className={`block w-full border-b border-gray-100 p-4 text-left hover:bg-gray-50 ${
-              selectedLeadId === c.leadId ? 'bg-gray-100' : ''
+            className={`block w-full border-b border-muted/10 p-4 text-left hover:bg-cream ${
+              selectedLeadId === c.leadId ? 'bg-cream' : ''
             }`}
           >
-            <p className="text-sm font-medium text-gray-900">{c.name ?? c.phone}</p>
-            <p className="truncate text-sm text-gray-500">{c.lastMessage}</p>
+            <p className="text-sm font-medium text-charcoal">{c.name ?? c.phone}</p>
+            <p className="truncate text-sm text-muted">{c.lastMessage}</p>
           </button>
         ))}
       </div>
 
       <div className="flex flex-1 flex-col">
         {!selectedLeadId && (
-          <p className="m-auto text-sm text-gray-500">Select a conversation to view messages.</p>
+          <p className="m-auto text-sm text-muted">Select a conversation to view messages.</p>
         )}
 
         {selectedLeadId && (
           <>
-            <div className="border-b border-gray-200 p-4">
-              <p className="text-sm font-medium text-gray-900">
+            <div className="border-b border-muted/20 bg-white p-4">
+              <p className="text-sm font-medium text-charcoal">
                 {selectedConversation?.name ?? selectedConversation?.phone}
               </p>
             </div>
 
             <div className="flex-1 overflow-y-auto p-4">
-              {loadingMessages && <p className="text-sm text-gray-500">Loading messages…</p>}
+              {loadingMessages && <p className="text-sm text-muted">Loading messages…</p>}
 
               {!loadingMessages && <MessageThread messages={messages} />}
             </div>
 
-            <form onSubmit={sendReply} className="flex gap-2 border-t border-gray-200 p-4">
+            <form onSubmit={sendReply} className="flex gap-2 border-t border-muted/20 bg-white p-4">
               <input
                 type="text"
                 value={reply}
                 onChange={(e) => setReply(e.target.value)}
                 placeholder="Type a reply…"
-                className="flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:outline-none"
+                className="flex-1 rounded-md border border-muted/40 px-3 py-2 text-sm focus:border-brand focus:outline-none"
               />
               <button
                 type="submit"
-                className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+                className="rounded-md bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-dark"
               >
                 Send
               </button>
@@ -176,7 +178,7 @@ export default function ConversationsList() {
         )}
       </div>
 
-      {error && <p className="absolute bottom-4 left-4 text-sm text-red-600">{error}</p>}
+      {error && <p className="absolute bottom-4 left-4 text-sm text-urgent">{error}</p>}
     </div>
   )
 }

@@ -8,7 +8,7 @@ export default function MessageThread({ messages }) {
         >
           <div
             className={`max-w-md rounded-lg px-3 py-2 text-sm ${
-              m.direction === 'outgoing' ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-900'
+              m.direction === 'outgoing' ? 'bg-brand text-white' : 'bg-cream text-charcoal'
             }`}
           >
             {m.content}

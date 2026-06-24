@@ -3,7 +3,7 @@ import { supabase } from './lib/supabase'
 import LeadDetail from './LeadDetail'
 
 export function StatusBadge({ status }) {
-  if (!status) return <span className="text-gray-400">—</span>
+  if (!status) return <span className="text-muted">—</span>
 
   const style = status === 'active' ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'
 
@@ -48,11 +48,11 @@ export default function LeadList() {
   }, [])
 
   if (loading) {
-    return <p className="p-6 text-gray-500">Loading leads…</p>
+    return <p className="p-6 text-muted">Loading leads…</p>
   }
 
   if (error) {
-    return <p className="p-6 text-red-600">Failed to load leads: {error}</p>
+    return <p className="p-6 text-urgent">Failed to load leads: {error}</p>
   }
 
   if (selectedLeadId) {
@@ -61,34 +61,34 @@ export default function LeadList() {
 
   return (
     <div className="p-6">
-      <h1 className="mb-4 text-2xl font-semibold text-gray-900">Leads</h1>
-      <div className="overflow-x-auto rounded-lg border border-gray-200">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
+      <h1 className="mb-4 text-3xl font-semibold tracking-tight text-charcoal">Leads</h1>
+      <div className="overflow-x-auto rounded-lg border border-muted/20 bg-white shadow-sm">
+        <table className="min-w-full divide-y divide-muted/15">
+          <thead className="bg-cream">
             <tr>
-              <th className="px-4 py-2 text-left text-sm font-medium text-gray-500">Name</th>
-              <th className="px-4 py-2 text-left text-sm font-medium text-gray-500">Phone</th>
-              <th className="px-4 py-2 text-left text-sm font-medium text-gray-500">Status</th>
+              <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-muted">Name</th>
+              <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-muted">Phone</th>
+              <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-muted">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 bg-white">
+          <tbody className="divide-y divide-muted/10 bg-white">
             {leads.map((lead) => (
               <tr
                 key={lead.id}
                 onClick={() => setSelectedLeadId(lead.id)}
-                className="cursor-pointer hover:bg-gray-50"
+                className="cursor-pointer hover:bg-cream"
               >
-                <td className="px-4 py-2 text-sm text-gray-900">{lead.name}</td>
-                <td className="px-4 py-2 text-sm text-gray-700">{lead.phone}</td>
-                <td className="px-4 py-2 text-sm">
+                <td className="px-4 py-3 text-sm text-charcoal">{lead.name}</td>
+                <td className="px-4 py-3 text-sm text-muted">{lead.phone}</td>
+                <td className="px-4 py-3 text-sm">
                   <StatusBadge status={lead.status} />
                 </td>
               </tr>
             ))}
             {leads.length === 0 && (
               <tr>
-                <td colSpan={3} className="px-4 py-6 text-center text-sm text-gray-500">
-                  No leads found.
+                <td colSpan={3} className="px-4 py-6 text-center text-sm text-muted">
+                  No leads yet — they'll appear here once a patient reaches out.
                 </td>
               </tr>
             )}

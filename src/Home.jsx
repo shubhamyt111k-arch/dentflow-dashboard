@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Users, CalendarDays, CheckCircle2, AlertTriangle } from 'lucide-react'
 import { supabase } from './lib/supabase'
 
 function getWeekRange() {
@@ -68,30 +69,55 @@ export default function Home() {
   }, [])
 
   if (loading) {
-    return <p className="p-6 text-gray-500">Loading dashboard…</p>
+    return <p className="p-6 text-muted">Loading dashboard…</p>
   }
 
   if (error) {
-    return <p className="p-6 text-red-600">Failed to load dashboard: {error}</p>
+    return <p className="p-6 text-urgent">Failed to load dashboard: {error}</p>
   }
 
   const cards = [
-    { label: 'Total leads', value: kpis.totalLeads },
-    { label: 'Appointments this week', value: kpis.appointmentsThisWeek },
-    { label: 'Completed this week', value: kpis.appointmentsCompletedThisWeek },
-    { label: 'Inactive leads', value: kpis.inactiveLeads },
+    { label: 'Total leads', value: kpis.totalLeads, icon: Users, urgent: false },
+    {
+      label: 'Appointments this week',
+      value: kpis.appointmentsThisWeek,
+      icon: CalendarDays,
+      urgent: false,
+    },
+    {
+      label: 'Completed this week',
+      value: kpis.appointmentsCompletedThisWeek,
+      icon: CheckCircle2,
+      urgent: false,
+    },
+    { label: 'Inactive leads', value: kpis.inactiveLeads, icon: AlertTriangle, urgent: true },
   ]
 
   return (
     <div className="p-6">
-      <h1 className="mb-4 text-2xl font-semibold text-gray-900">Dashboard</h1>
+      <h1 className="mb-4 text-3xl font-semibold tracking-tight text-charcoal">Dashboard</h1>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        {cards.map((card) => (
-          <div key={card.label} className="rounded-lg border border-gray-200 bg-white p-4">
-            <p className="text-sm text-gray-500">{card.label}</p>
-            <p className="mt-1 text-2xl font-semibold text-gray-900">{card.value}</p>
-          </div>
-        ))}
+        {cards.map((card) => {
+          const Icon = card.icon
+          return (
+            <div
+              key={card.label}
+              className={`flex items-start gap-3 rounded-lg border-l-4 bg-white p-4 shadow-sm ${
+                card.urgent ? 'border-l-urgent' : 'border-l-brand'
+              }`}
+            >
+              <Icon className={card.urgent ? 'text-urgent' : 'text-brand'} size={20} />
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-muted">
+                  {card.label}
+                </p>
+                <p className="mt-1 text-2xl font-semibold tabular-nums text-charcoal">
+                  {card.value}
+                </p>
+              </div>
+            </div>
+          )
+        })}
       </div>
     </div>
   )

@@ -1,1 +1,16 @@
 @import "tailwindcss";
+
+@theme {
+  --color-cream: #faf7f2;
+  --color-charcoal: #20302c;
+  --color-brand: #2f6f62;
+  --color-brand-dark: #25584d;
+  --color-urgent: #b5482e;
+  --color-urgent-dark: #963c26;
+  --color-muted: #8a9490;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+}

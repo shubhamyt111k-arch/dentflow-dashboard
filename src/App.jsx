@@ -20,23 +20,28 @@ function Dashboard() {
 
   return (
     <div>
-      <nav className="flex items-center justify-between border-b border-gray-200 bg-white px-6 py-3">
-        <div className="flex gap-4">
-          {SCREENS.map((s) => (
-            <button
-              key={s.value}
-              onClick={() => setScreen(s.value)}
-              className={`text-sm font-medium ${
-                screen === s.value ? 'text-gray-900' : 'text-gray-500 hover:text-gray-700'
-              }`}
-            >
-              {s.label}
-            </button>
-          ))}
+      <nav className="flex items-center justify-between border-b border-muted/20 bg-white px-6 py-3 shadow-sm">
+        <div className="flex items-center gap-6">
+          <span className="text-lg font-semibold tracking-tight text-brand">DentFlow</span>
+          <div className="flex gap-4">
+            {SCREENS.map((s) => (
+              <button
+                key={s.value}
+                onClick={() => setScreen(s.value)}
+                className={`border-b-2 px-1 py-1 text-sm font-medium transition-colors ${
+                  screen === s.value
+                    ? 'border-brand text-brand'
+                    : 'border-transparent text-muted hover:text-charcoal'
+                }`}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
         </div>
         <button
           onClick={() => supabase.auth.signOut()}
-          className="text-sm font-medium text-gray-500 hover:text-gray-700"
+          className="text-sm font-medium text-muted hover:text-charcoal"
         >
           Log out
         </button>

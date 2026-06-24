@@ -17,7 +17,7 @@ const FILTERS = [
 ]
 
 export function StatusBadge({ status }) {
-  if (!status) return <span className="text-gray-400">—</span>
+  if (!status) return <span className="text-muted">—</span>
 
   const style = STATUS_STYLES[status] ?? 'bg-gray-100 text-gray-800'
 
@@ -74,16 +74,16 @@ export default function AppointmentList() {
   }
 
   if (loading) {
-    return <p className="p-6 text-gray-500">Loading appointments…</p>
+    return <p className="p-6 text-muted">Loading appointments…</p>
   }
 
   if (error) {
-    return <p className="p-6 text-red-600">Failed to load appointments: {error}</p>
+    return <p className="p-6 text-urgent">Failed to load appointments: {error}</p>
   }
 
   return (
     <div className="p-6">
-      <h1 className="mb-4 text-2xl font-semibold text-gray-900">Appointments</h1>
+      <h1 className="mb-4 text-3xl font-semibold tracking-tight text-charcoal">Appointments</h1>
 
       <div className="mb-4 flex gap-2">
         {FILTERS.map((f) => (
@@ -92,8 +92,8 @@ export default function AppointmentList() {
             onClick={() => setFilter(f.value)}
             className={`rounded-md px-3 py-1.5 text-sm font-medium ${
               filter === f.value
-                ? 'bg-gray-900 text-white'
-                : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                ? 'bg-brand text-white'
+                : 'bg-white text-muted hover:text-charcoal border border-muted/20'
             }`}
           >
             {f.label}
@@ -101,42 +101,42 @@ export default function AppointmentList() {
         ))}
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-gray-200">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
+      <div className="overflow-x-auto rounded-lg border border-muted/20 bg-white shadow-sm">
+        <table className="min-w-full divide-y divide-muted/15">
+          <thead className="bg-cream">
             <tr>
-              <th className="px-4 py-2 text-left text-sm font-medium text-gray-500">Time</th>
-              <th className="px-4 py-2 text-left text-sm font-medium text-gray-500">Patient</th>
-              <th className="px-4 py-2 text-left text-sm font-medium text-gray-500">Phone</th>
-              <th className="px-4 py-2 text-left text-sm font-medium text-gray-500">Status</th>
-              <th className="px-4 py-2 text-left text-sm font-medium text-gray-500">Actions</th>
+              <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-muted">Time</th>
+              <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-muted">Patient</th>
+              <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-muted">Phone</th>
+              <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-muted">Status</th>
+              <th className="px-4 py-3 text-left text-xs font-medium uppercase tracking-wide text-muted">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100 bg-white">
+          <tbody className="divide-y divide-muted/10 bg-white">
             {appointments.map((appointment) => (
-              <tr key={appointment.id}>
-                <td className="px-4 py-2 text-sm text-gray-900">
+              <tr key={appointment.id} className="hover:bg-cream">
+                <td className="px-4 py-3 text-sm text-charcoal">
                   {new Date(`${appointment.date}T${appointment.time}`).toLocaleString([], {
                     dateStyle: 'medium',
                     timeStyle: 'short',
                   })}
                 </td>
-                <td className="px-4 py-2 text-sm text-gray-900">{appointment.leads?.name}</td>
-                <td className="px-4 py-2 text-sm text-gray-700">{appointment.leads?.phone}</td>
-                <td className="px-4 py-2 text-sm">
+                <td className="px-4 py-3 text-sm text-charcoal">{appointment.leads?.name}</td>
+                <td className="px-4 py-3 text-sm text-muted">{appointment.leads?.phone}</td>
+                <td className="px-4 py-3 text-sm">
                   <StatusBadge status={appointment.status} />
                 </td>
-                <td className="px-4 py-2 text-sm">
+                <td className="px-4 py-3 text-sm">
                   <div className="flex gap-2">
                     <button
                       onClick={() => updateStatus(appointment.id, 'completed')}
-                      className="rounded-md bg-green-50 px-2 py-1 text-xs font-medium text-green-700 hover:bg-green-100"
+                      className="rounded-md bg-brand/10 px-2 py-1 text-xs font-medium text-brand hover:bg-brand/20"
                     >
                       Mark done
                     </button>
                     <button
                       onClick={() => updateStatus(appointment.id, 'cancelled')}
-                      className="rounded-md bg-red-50 px-2 py-1 text-xs font-medium text-red-700 hover:bg-red-100"
+                      className="rounded-md bg-urgent/10 px-2 py-1 text-xs font-medium text-urgent hover:bg-urgent/20"
                     >
                       Cancel
                     </button>
@@ -146,8 +146,8 @@ export default function AppointmentList() {
             ))}
             {appointments.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-4 py-6 text-center text-sm text-gray-500">
-                  No appointments found.
+                <td colSpan={5} className="px-4 py-6 text-center text-sm text-muted">
+                  No appointments yet — they'll appear here once a patient books through WhatsApp.
                 </td>
               </tr>
             )}
